@@ -13,6 +13,8 @@ public class DbHelper extends SQLiteOpenHelper {
         super(context, "notes.db", null, 1);
     }
 
+
+    /* [RF07] Persistência dos dados mesmo fechando o app (ou virando a tela, que por algum motivo reinicia o banco de dadosklkkkkkk*/
     @Override
     public void onCreate(SQLiteDatabase db){
         db.execSQL("CREATE TABLE note ("

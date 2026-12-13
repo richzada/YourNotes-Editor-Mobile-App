@@ -18,7 +18,7 @@ public class NoteDao {
         this.helper = new DbHelper(context);
     }
 
-    /** Grava uma nova nota usando ContentValues */
+    /** [RF01] Grava uma nova nota usando ContentValues */
     public long adicionar(Note note){
 
         ContentValues values = new ContentValues();
@@ -30,7 +30,7 @@ public class NoteDao {
         return id;
     }
 
-    /** Lista todas as notas salvas */
+    /** [RF03] Lista todas as notas salvas */
     public List<Note> listar(){
         List<Note> lista = new ArrayList<>();
         SQLiteDatabase db = helper.getReadableDatabase();
@@ -47,7 +47,7 @@ public class NoteDao {
         return lista;
     }
 
-    /** Busca nota pelo ID usando parâmetro "?"*/
+    /** [RF04] Busca nota pelo ID no banco de dados usando parâmetro "?"*/
     public Note buscarPorId(int id){
         SQLiteDatabase db = helper.getReadableDatabase();
         Cursor c = db.rawQuery("SELECT id, titulo, conteudo FROM note WHERE id = ?",
@@ -76,6 +76,7 @@ public class NoteDao {
         return linhas;
     }
 
+    // [RF05] Método responsável por apagar uma nota do banco de dados
     public int excluir(int id){
         SQLiteDatabase db = helper.getWritableDatabase();
         int linhas = db.delete("note", "id = ?", new String[]{ String.valueOf(id) });

@@ -71,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /* [RF06] Método que pede confirmação do usuário para confirmar exclusão de uma nota após um clique longo*/
     private void confirmarExclusao(Note note){
         new AlertDialog.Builder(this)
                 .setTitle("Excluir nota")

@@ -3,7 +3,7 @@ package com.example.noteproject.validator;
 public class NoteValidator {
 
     /**
-     * Valida os dados de uma anotação antes de salvar
+     * [RF02] Valida os dados de uma anotação antes de salvar
      * @param titulo Título da nota (não pode ser vazio)
      * @param conteudo Conteúdo da nota (não pode ser vazio)
      * @throws InvalidDataException se algum dado for inválido
