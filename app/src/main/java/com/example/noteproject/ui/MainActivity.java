@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void aoSegurar(Note note) {
-
+                confirmarExclusao(note);
             }
         });
 
@@ -58,6 +58,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnNovaNota = findViewById(R.id.btnNovaNota);
         btnNovaNota.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, EditNoteActivity.class);
+            startActivity(intent);
         });
     }
 
@@ -65,13 +66,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        adapter.atualizar(dao.listar());
+        if(adapter != null && dao != null){
+            adapter.atualizar(dao.listar());
+        }
     }
 
     private void confirmarExclusao(Note note){
         new AlertDialog.Builder(this)
                 .setTitle("Excluir nota")
-                .setMessage("Deseja realmente excluir '" + note.getTitulo() + "'?")
+                .setMessage("Deseja realmente excluir a nota '" + note.getTitulo() + "'?")
                 .setPositiveButton("Excluir", (dialog, which) -> {
                     dao.excluir(note.getId());
                     adapter.atualizar(dao.listar());

@@ -33,7 +33,7 @@ public class EditNoteActivity extends AppCompatActivity {
         Button btnSalvar = findViewById(R.id.btnSalvar);
 
         noteId = getIntent().getIntExtra("id", -1);
-        if(noteId != 1){
+        if(noteId != -1){
             Note existentNote = dao.buscarPorId(noteId);
             if(existentNote != null){
                 etTitulo.setText(existentNote.getTitulo());
@@ -45,15 +45,19 @@ public class EditNoteActivity extends AppCompatActivity {
     }
 
     private void saveNote(){
+        Log.d("TESTE_CLIQUE", "Metodo saveNote() chamado com sucesso");
+
         String titulo = etTitulo.getText().toString();
         String conteudo = etConteudo.getText().toString();
 
+        Log.d("TESTE_APP", "Botão Salvar clicado");
         try{
             // 1 - Executa a validação fora da Activity
             NoteValidator.validar(titulo, conteudo);
 
             // 2 - Decide entre inserir ou atualizar dependendo do ID da nota
             if(noteId == -1){ // se não existe, então cria
+
                 dao.adicionar(new Note(titulo, conteudo));
                 Toast.makeText(this, "Nota criada com sucesso", Toast.LENGTH_SHORT).show();
             }

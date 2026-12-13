@@ -10,7 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Título da Nota"
-        android:inputType="textCapSentences"/>
+        android:inputType="textCapSentences"
+        android:layout_marginTop="20dp"/>
 
     <EditText
         android:id="@+id/etConteudo"

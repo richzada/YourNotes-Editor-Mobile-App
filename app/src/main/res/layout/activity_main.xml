@@ -5,12 +5,14 @@
     android:padding="16dp"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-
-    <Button
-        android:id="@+id/btnNovaNota"
+    <TextView
+        android:text="Suas Anotações"
+        android:textSize="30dp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp"
+        android:layout_marginLeft="8dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="+ Nova Nota"/>
+        android:layout_height="wrap_content"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvNotas"
@@ -18,4 +20,10 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="12dp"/>
+
+    <Button
+        android:id="@+id/btnNovaNota"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Nova Nota"/>
 </LinearLayout>

@@ -25,7 +25,7 @@ public class NoteDao {
         values.put("titulo", note.getTitulo());
         values.put("conteudo", note.getConteudo());
         SQLiteDatabase db = helper.getWritableDatabase();
-        long id = db.insert("nota", null, values);
+        long id = db.insert("note", null, values);
         db.close();
         return id;
     }
@@ -55,11 +55,10 @@ public class NoteDao {
 
         Note note = null;
         if(c.moveToFirst()){
-            note = new Note(
-                    c.getInt(0),
-                    c.getString(1),
-                    c.getString(2)
-            );
+            int idBanco = c.getInt(0);
+            String titulo = c.getString(1);
+            String conteudo = c.getString(2);
+            note = new Note(idBanco, titulo, conteudo);
         }
         c.close();
         db.close();
