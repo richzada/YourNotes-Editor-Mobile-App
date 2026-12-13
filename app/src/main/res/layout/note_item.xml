@@ -27,7 +27,6 @@
             android:textStyle="bold"
             android:textColor="#C7C7C7" />
 
-        <!-- Linha divisória interna entre o título e o conteúdo -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"

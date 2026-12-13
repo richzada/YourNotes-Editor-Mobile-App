@@ -25,5 +25,7 @@
         android:id="@+id/btnNovaNota"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="+ Nova Nota"/>
+        android:text="+ Nova Nota"
+        android:backgroundTint="@color/buttons_green"
+        android:textColor="@color/white"/>
 </LinearLayout>
