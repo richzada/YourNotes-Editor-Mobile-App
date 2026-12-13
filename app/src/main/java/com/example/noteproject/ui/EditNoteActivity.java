@@ -1,5 +1,6 @@
 package com.example.noteproject.ui;
 
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -51,7 +52,7 @@ public class EditNoteActivity extends AppCompatActivity {
             // 1 - Executa a validação fora da Activity
             NoteValidator.validar(titulo, conteudo);
 
-            // 2 - Decide entre inserir ou atualizar dependento do ID da nota
+            // 2 - Decide entre inserir ou atualizar dependendo do ID da nota
             if(noteId == -1){ // se não existe, então cria
                 dao.adicionar(new Note(titulo, conteudo));
                 Toast.makeText(this, "Nota criada com sucesso", Toast.LENGTH_SHORT).show();
@@ -68,9 +69,9 @@ public class EditNoteActivity extends AppCompatActivity {
             // Alerta de erro de regra de negócio para o usuário via Toast
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
 
-        } catch (InvalidDataException e){
+        } catch (SQLiteException e){
             // Alerta falhas de banco de dados no Logcat e avisa o usuário
-            Log.e("DB_ERROR", "Falha ao persistir a nota no SQLite", e);
+            Log.e("DB_ERROR", "Falha ao manter a nota no SQLite", e);
             Toast.makeText(this, "Erro interno ao salvar no banco de dados.", Toast.LENGTH_LONG).show();
         }
     }
