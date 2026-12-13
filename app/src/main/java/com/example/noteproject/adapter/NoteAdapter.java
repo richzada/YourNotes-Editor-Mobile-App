@@ -31,6 +31,10 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteHolder> {
         }
     }
 
+    public void setOuvinte(OuvinteNota ouvinte){
+        this.ouvinte = ouvinte;
+    }
+
     // Atualiza a lista na memória e passa para a RecycleView (notify)
     public void atualizar(List<Note> novas){
         dados.clear();
