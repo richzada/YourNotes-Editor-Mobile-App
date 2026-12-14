@@ -9,7 +9,7 @@ import org.junit.Test;
 
 public class NoteValidatorTest {
 
-    // RF01: Título é obrigatório
+    // [RF01] Título é obrigatório
     @Test
     public void rf01_tituloVazio_lancaExcecao(){
         InvalidDataException e = assertThrows(InvalidDataException.class, () -> {
@@ -17,7 +17,7 @@ public class NoteValidatorTest {
         });
     }
 
-    // RF02: Conteúdo também é obrigatório
+    // [RF02] Conteúdo também é obrigatório
     @Test
     public void rf02_conteudoVazio_lancaExcecao(){
         InvalidDataException e = assertThrows(InvalidDataException.class, () -> {
@@ -25,7 +25,7 @@ public class NoteValidatorTest {
         });
     }
 
-    // RF03: Dados válidos passam sem exceção
+    // [RF03] Dados válidos passam sem exceção
     @Test
     public void rf03_dadosValidos_passamSemExcecao() throws Exception{
         NoteValidator.validar("Projeto final", "RF03: Dados válidos");
