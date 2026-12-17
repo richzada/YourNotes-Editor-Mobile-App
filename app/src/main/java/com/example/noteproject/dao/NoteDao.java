@@ -18,7 +18,10 @@ public class NoteDao {
         this.helper = new DbHelper(context);
     }
 
-    /** [RF01] Grava uma nova nota usando ContentValues */
+    /** [RF01] Grava uma nova nota usando ContentValues | (C - CREATE)
+     * @param note Recebe uma nota do tipo Note
+     * @return O novo ID da consulta
+     * */
     public long adicionar(Note note){
 
         ContentValues values = new ContentValues();
@@ -30,7 +33,9 @@ public class NoteDao {
         return id;
     }
 
-    /** [RF03] Lista todas as notas salvas */
+    /** [RF03] Lista todas as notas salvas (R - READ)
+     * @return A própria lista, ordenada pelo id do maior para o menor, em forma de leitura para o banco de dados
+     * */
     public List<Note> listar(){
         List<Note> lista = new ArrayList<>();
         SQLiteDatabase db = helper.getReadableDatabase();
@@ -47,7 +52,10 @@ public class NoteDao {
         return lista;
     }
 
-    /** [RF04] Busca nota pelo ID no banco de dados usando parâmetro "?"*/
+    /** [RF04] Busca nota pelo ID no banco de dados de forma segura reservando o parâmetro direto do id por "?" | (R - READ)
+     * @param id O identificador (número no banco de dados) da nota
+     * @return A nota específica que foi buscada pelo seu identificador
+     * */
     public Note buscarPorId(int id){
         SQLiteDatabase db = helper.getReadableDatabase();
         Cursor c = db.rawQuery("SELECT id, titulo, conteudo FROM note WHERE id = ?",
@@ -65,7 +73,10 @@ public class NoteDao {
         return note;
     }
 
-    /** Atualiza uma nota existente */
+    /** Atualiza uma nota existente | (U - UPDATE)
+     * @param note Uma nota do tipo Nota
+     * @return A quantidade de linhas que sofreram alteração
+     * */
     public int atualizar(Note note){
         ContentValues values = new ContentValues();
         values.put("titulo", note.getTitulo());
@@ -76,7 +87,10 @@ public class NoteDao {
         return linhas;
     }
 
-    // [RF05] Método responsável por apagar uma nota do banco de dados
+    /** [RF05] Método responsável por apagar uma nota do banco de dados | (D - DELETE)
+     * @param id O identificador de uma nota
+     * @return A quantidade de linhas que foram apagadas para o banco de dados
+     * */
     public int excluir(int id){
         SQLiteDatabase db = helper.getWritableDatabase();
         int linhas = db.delete("note", "id = ?", new String[]{ String.valueOf(id) });
