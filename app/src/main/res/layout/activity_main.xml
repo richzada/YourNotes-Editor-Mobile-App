@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <TextView
         android:text="Suas Anotações"
@@ -25,7 +26,8 @@
         android:id="@+id/btnNovaNota"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:backgroundTint="@color/white"
         android:text="+ Nova Nota"
-        android:backgroundTint="@color/buttons_green"
-        android:textColor="@color/white"/>
+        android:textColor="@color/black"
+        app:rippleColor="#27FFFFFF"/>
 </LinearLayout>
