@@ -1,7 +1,7 @@
 # YourNotes Editor (Mobile App)
 ## Aplicativo mobile nativo para gerenciamento de anotações diárias com persistência local em banco de dados SQLite, arquitetura em camadas, validações com exceções customizadas, testes unitários automatizados e interface intuitiva em cartões (CardView).
 
-### CABEÇALHO
+* **Instituição**: SENAI Feira de Santana
 * **Projeto**: YourNotes Editor (Mobile App)
 * **Curso**: Desenvolvimento de Sistemas
 * **Turma**: G101662
@@ -74,7 +74,7 @@ Ao cadastrar a primeira nota no aplicativo (que é gerada com **ID = 1** no SQLi
 ```
 noteId = getIntent().getIntExtra("id", -1);
 ```
-  2. * O aplicativo foi executado em modo de depuração (**Debug / ícone do inseto**).
+  2. * O aplicativo foi executado em modo de depuração (**Debug**).
   3. * Ao clicar na primeira nota da lista (`ID = 1`), a execução pausou no *breakpoint*. No painel **Variables**, confirmou-se que a variável `noteId` recebeu o valor `1`.
   4. * Utilizando o comando **Step Over (`F8`)**, avançou-se para a linha de verificação condicional. Observou-se que o fluxo de execução saltava para fora do bloco condicional, ignorando as chamadas `dao.buscarPorId(noteId)` e `etTitulo.setText(...)`.
 
@@ -96,10 +96,9 @@ Após a alteração e reexecução, a primeira nota (ID 1) passou a ser carregad
 ## 6\. Testes Unitários e Qualidade de Código
 
 ### 6.1 Testes Unitários com JUnit 4
-
 As regras de validação do aplicativo foram isoladas na classe Java pura `NoteValidator.java` (localizada fora da camada de UI) para permitir a execução de testes unitários rápidos diretamente na JVM local, sem a necessidade de instanciar o emulador Android.
 
-Os testes foram escritos no pacote `app/src/test/java/com/example/noteproject/validator/NoteValidatorTest.java`:
+Os testes foram escritos no pacote `app/src/test/kotlin+java/com.example.noteprojetct/validator/NoteValidatorTest.java`:
 
 ```
 package com.example.noteproject;
@@ -140,16 +139,24 @@ public class NoteValidatorTest {
 ### 6.2 Documentação Javadoc
 As classes da camada de dados (`NoteDao`) e de validação (`NoteValidator`) foram documentadas no padrão Javadoc com as tags `@param`, `@return` e `@throws`.
 
-Exemplo de documentação no `NoteDao.java`:
+Exemplo de documentação no `NoteValidator.java`:
 
 ```
-/**
- * Busca uma nota armazenada no banco de dados SQLite pelo seu identificador único.
- *
- * @param id Identificador chave primária da nota no SQLite.
- * @return Objeto Note preenchido se encontrado; null caso o ID não exista.
- */
-public Note buscarPorId(int id) { ... }
+    /**
+     * [RF02] Valida os dados de uma anotação antes de salvar
+     * @param titulo Título da nota (não pode ser vazio)
+     * @param conteudo Conteúdo da nota (não pode ser vazio)
+     * @throws InvalidDataException se algum dado for inválido
+     */
+    public static void validar(String titulo, String conteudo) throws InvalidDataException{
+        if(titulo == null || titulo.trim().isEmpty()){
+            throw new InvalidDataException("O título da nota não pode estar vazio.");
+        }
+
+        if(conteudo == null || conteudo.trim().isEmpty()){
+            throw new InvalidDataException("O conteúdo não pode estar vazio.");
+        }
+    }
 ```
 
 
