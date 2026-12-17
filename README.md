@@ -8,7 +8,9 @@
 * **Prof°**: Jonathas dos Santos Carneiro
 
 # DEMONSTRAÇÃO PRÁTICA
-## [Demonstracao.mp4](../../Downloads/Demonstracao.mp4)
+## https://github.com/user-attachments/assets/34edd936-402b-4e32-bfdf-85fb773b23ae
+
+
 ## 1\. Visão Geral e Objetivo do Projeto
 O YourNote Editor é um aplicativo Android desenvolvido em Java e Layouts XML como projeto final da disciplina de Desenvolvimento Android. O objetivo principal da aplicação é permitir o controle completo (CRUD) de anotações pessoais, garantindo a retenção permanente das informações no dispositivo móvel, mesmo após o encerramento do aplicativo.
 A aplicação foi estruturada seguindo boas práticas de arquitetura de software, separando responsabilidades entre camadas de visão (**UI**), regras de negócio e validação (**Validator**), acesso a dados (**DAO**) e modelos de domínio (**Model**).
